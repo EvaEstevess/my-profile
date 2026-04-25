@@ -1,0 +1,359 @@
+/* ===========================
+   Eva Esteves — Profile CSS
+   Elegant Royal Blue Theme
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap');
+
+/* ── Variables ── */
+:root {
+  --royal: #2B4DA8;
+  --royal-deep: #1A2F6B;
+  --royal-mid: #3D62C8;
+  --royal-light: #6A8FE5;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --cream: #F5F3EE;
+  --white: #FFFFFF;
+  --text-dark: #0E1A3A;
+  --text-mid: #3A4A72;
+  --text-light: #7A8AAA;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── Background texture ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(43,77,168,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 85% 90%, rgba(43,77,168,0.06) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Hero Header ── */
+body > h1:first-of-type {
+  display: none; /* replaced by the hero section below */
+}
+
+/* Wrap everything visually via CSS without touching HTML */
+body {
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+}
+
+/* ── H1 — Hero name ── */
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(3rem, 8vw, 6rem);
+  letter-spacing: 0.02em;
+  color: var(--royal-deep);
+  text-align: center;
+  padding: 5rem 2rem 1rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeDown 0.9s ease both;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold), var(--gold-light));
+  margin: 1.2rem auto 0;
+  animation: expandLine 1.1s 0.4s ease both;
+}
+
+/* ── Profile Image ── */
+img[alt="Eva Esteves"] {
+  display: block;
+  width: clamp(140px, 22vw, 200px);
+  height: clamp(140px, 22vw, 200px);
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 1.5rem auto;
+  border: 3px solid var(--royal-light);
+  outline: 6px solid rgba(43,77,168,0.12);
+  box-shadow:
+    0 8px 40px rgba(43,77,168,0.25),
+    0 2px 12px rgba(43,77,168,0.15);
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.9s 0.3s ease both;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+img[alt="Eva Esteves"]:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 16px 60px rgba(43,77,168,0.35),
+    0 4px 20px rgba(43,77,168,0.2);
+}
+
+/* ── Intro paragraph ── */
+body > p:first-of-type {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  line-height: 1.9;
+  color: var(--text-mid);
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 1.5rem;
+  padding: 0 2rem;
+  z-index: 1;
+  position: relative;
+  animation: fadeUp 0.9s 0.5s ease both;
+}
+
+/* ── LinkedIn CTA link ── */
+body > a {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 4rem;
+  padding: 0.75rem 2.2rem;
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--royal), var(--royal-mid));
+  border-radius: 2px;
+  box-shadow: 0 4px 20px rgba(43,77,168,0.3);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  animation: fadeUp 0.9s 0.65s ease both;
+}
+
+body > a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+body > a span, body > a {
+  position: relative;
+  z-index: 1;
+}
+
+body > a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(43,77,168,0.4);
+}
+
+body > a:hover::before {
+  opacity: 1;
+}
+
+/* ── Section separator ── */
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  letter-spacing: 0.04em;
+  color: var(--royal-deep);
+  position: relative;
+  max-width: 700px;
+  margin: 2.5rem auto 0.6rem;
+  padding: 0 2rem 0.5rem;
+  z-index: 1;
+}
+
+h2::before {
+  content: '✦';
+  font-size: 0.55rem;
+  color: var(--gold);
+  vertical-align: middle;
+  margin-right: 0.6rem;
+  position: relative;
+  top: -2px;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 2rem;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+/* ── Content paragraphs ── */
+body > p {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-mid);
+  max-width: 700px;
+  margin: 0 auto 0.5rem;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Cards for sections ── */
+h2, body > p:not(:first-of-type) {
+  background: none;
+}
+
+/* Elegant card wrapper via sibling approach */
+h2 + p {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(43,77,168,0.1);
+  border-radius: 4px;
+  padding: 1.2rem 2rem;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  box-shadow:
+    0 2px 16px rgba(43,77,168,0.07),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+h2 + p:hover {
+  border-color: rgba(43,77,168,0.22);
+  box-shadow:
+    0 6px 28px rgba(43,77,168,0.13),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  transform: translateY(-2px);
+}
+
+/* ── Follow me section ── */
+body > h2:last-of-type {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  padding: 1rem 0 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(43,77,168,0.25);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(6px);
+  color: var(--royal);
+  font-size: 1.25rem;
+  text-decoration: none;
+  box-shadow: 0 2px 12px rgba(43,77,168,0.12);
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+ul li a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--royal), var(--royal-mid));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+ul li a i {
+  position: relative;
+  z-index: 1;
+  transition: color 0.35s ease;
+}
+
+ul li a:hover {
+  transform: translateY(-4px) scale(1.08);
+  border-color: transparent;
+  box-shadow: 0 8px 28px rgba(43,77,168,0.3);
+}
+
+ul li a:hover::before {
+  opacity: 1;
+}
+
+ul li a:hover i {
+  color: var(--white);
+}
+
+/* ── Footer line ── */
+body::after {
+  content: '© Eva Esteves';
+  display: block;
+  text-align: center;
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--text-light);
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid rgba(43,77,168,0.1);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Animations ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes expandLine {
+  from { width: 0; opacity: 0; }
+  to   { width: 60px; opacity: 1; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  h1 { padding-top: 3rem; }
+  h2, body > p, h2 + p { padding-left: 1.2rem; padding-right: 1.2rem; }
+  h2::after { left: 1.2rem; }
+  ul { gap: 1rem; }
+}
